@@ -16,25 +16,41 @@ import java.util.HashMap;
 @RestController
 public class CurrencyConversionController {
     @Autowired
-    private CurrencyExchangeProxy currencyExchangeProxy;
+   private CurrencyExchangeProxy currencyExchangeProxy;
+
 
     @GetMapping("currency-conversion/from/{from}/to/{to}/quantity/{quantity}")
-    public CurrencyConversion getCurrencyCovnersion(@PathVariable String from,@PathVariable String to,@PathVariable BigDecimal quantity){
-        System.out.println("Currecny Conversiom Controller called");
-        HashMap<String, String> uriVariables=new HashMap<>();
-        uriVariables.put("from",from); uriVariables.put("to",to);
-        RestTemplate restTemplate=new RestTemplate();
-        ResponseEntity<CurrencyConversion> forEntity = restTemplate.getForEntity("http://localhost:8000/currency-exchange/from/{from}/to/{to}", CurrencyConversion.class, uriVariables);
-        CurrencyConversion currencyConversion=forEntity.getBody();
-        return  new CurrencyConversion(currencyConversion.getId(),from,to,quantity,currencyConversion.getConversionMultiple(),quantity.multiply(currencyConversion.getConversionMultiple()),currencyConversion.getEnvironnment()+" Rest Template");
+    public CurrencyConversion getCurrencyCovnersionGeneric(
+            @PathVariable String from,
+            @PathVariable String to,
+            @PathVariable BigDecimal quantity){
+        System.out.println("Currecny Conversion Controller called");
+        HashMap<String,String> uriVariables=new HashMap<>();
+        uriVariables.put("from",from);
+        uriVariables.put("to",to);
+
+        ResponseEntity<CurrencyConversion> conversionResponseEntity =
+                new RestTemplate().getForEntity("http://localhost:8001/currency-exchange/from/{from}/to/{to}",
+
+                CurrencyConversion.class, uriVariables);
+        System.out.println(conversionResponseEntity);
+        CurrencyConversion currencyConversion = conversionResponseEntity.getBody();
+        System.out.println(currencyConversion.getConversionMultiple());
+        return  new CurrencyConversion(currencyConversion.getId(), from,to,quantity,currencyConversion.getConversionMultiple(),quantity.multiply(currencyConversion.getConversionMultiple()),currencyConversion.getEnvironment()+" Rest Template");
 
     }
 
     @GetMapping("currency-conversion-feign/from/{from}/to/{to}/quantity/{quantity}")
-    public CurrencyConversion getCurrencyCovnersionFeign(@PathVariable String from,@PathVariable String to,@PathVariable BigDecimal quantity){
-
-        CurrencyConversion currencyConversion=currencyExchangeProxy.retrieveExchangeValues(from,to);
-        return  new CurrencyConversion(currencyConversion.getId(),from,to,quantity,currencyConversion.getConversionMultiple(),quantity.multiply(currencyConversion.getConversionMultiple()),currencyConversion.getEnvironnment()+" Feign");
+    public CurrencyConversion getCurrencyCovnersionFeign(
+            @PathVariable String from,
+            @PathVariable String to,
+            @PathVariable BigDecimal quantity){
+        System.out.println("Currecny Conversion Feign Controller called");
+        CurrencyConversion currencyConversion = currencyExchangeProxy.retrieveExchangeValues(from,to);
+        System.out.println(currencyConversion.getConversionMultiple());
+        return  new CurrencyConversion(currencyConversion.getId(), from,to,quantity,currencyConversion.getConversionMultiple(),quantity.multiply(currencyConversion.getConversionMultiple()),currencyConversion.getEnvironment()+" Rest Template");
 
     }
+
+
 }

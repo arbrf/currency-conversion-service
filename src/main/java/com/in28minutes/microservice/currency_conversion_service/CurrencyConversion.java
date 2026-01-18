@@ -10,19 +10,19 @@ public class CurrencyConversion {
     private BigDecimal quantity;
     private BigDecimal conversionMultiple;
     private BigDecimal totalCalculatedAmount;
-    private String Environnment;
+    private String Environment;
 
     public CurrencyConversion() {
     }
 
-    public CurrencyConversion(Long id, String from, String to, BigDecimal quantity, BigDecimal conversionMultiple, BigDecimal totalCalculatedAmount, String environnment) {
+    public CurrencyConversion(Long id, String from, String to, BigDecimal quantity, BigDecimal conversionMultiple, BigDecimal totalCalculatedAmount, String environment) {
         this.id = id;
         this.from = from;
         this.to = to;
         this.quantity = quantity;
         this.conversionMultiple = conversionMultiple;
         this.totalCalculatedAmount = totalCalculatedAmount;
-        Environnment = environnment;
+        Environment = environment;
     }
 
     public Long getId() {
@@ -65,12 +65,12 @@ public class CurrencyConversion {
         this.totalCalculatedAmount = totalCalculatedAmount;
     }
 
-    public String getEnvironnment() {
-        return Environnment;
+    public String getEnvironment() {
+        return Environment;
     }
 
-    public void setEnvironnment(String environnment) {
-        Environnment = environnment;
+    public void setEnvironment(String environment) {
+        Environment = environment;
     }
 
     public BigDecimal getQuantity() {
